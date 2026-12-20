@@ -1,0 +1,11 @@
+{
+  "_note": "Model ids and prices are list prices reported in Dec 2026. Verify on each provider's page before budgeting.",
+  "tasks": {
+    "research":  { "provider": "openrouter", "model": "perplexity/hydra-1-flash",     "inPerM": 0.15, "outPerM": 0.50 },
+    "classify":  { "provider": "openrouter", "model": "qwen/qwen4-35b-a3b",           "inPerM": 0.10, "outPerM": 0.30 },
+    "chat":      { "provider": "openrouter", "model": "qwen/qwen4-35b-a3b",           "inPerM": 0.10, "outPerM": 0.30 },
+    "copy":      { "provider": "anthropic",  "model": "claude-sonnet-5-5",            "inPerM": 3.00, "outPerM": 15.00 },
+    "embed":     { "provider": "openrouter", "model": "qwen/qwen3-embedding-8b",       "inPerM": 0.01, "outPerM": 0 },
+    "copy_cheap":{ "provider": "openrouter", "model": "deepseek/deepseek-v4.1-flash", "inPerM": 0.20, "outPerM": 0.60 }
+  }
+}

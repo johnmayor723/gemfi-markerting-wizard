@@ -1,0 +1,53 @@
+{
+  "name": "@easyhostnet/chat-widget",
+  "version": "0.1.0",
+  "description": "Loads the Marketing Agent website chat assistant in React, Next.js or any JavaScript app.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./react": {
+      "types": "./react.d.ts",
+      "default": "./react.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "react.js",
+    "react.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "chat",
+    "widget",
+    "assistant"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmayor723/gemfi-markerting-wizard.git",
+    "directory": "packages/chat-widget"
+  },
+  "bugs": {
+    "url": "https://github.com/johnmayor723/gemfi-markerting-wizard/issues"
+  },
+  "homepage": "https://github.com/johnmayor723/gemfi-markerting-wizard/tree/main/packages/chat-widget#readme"
+}

@@ -1,0 +1,43 @@
+{
+  "name": "gemfi-marketing-wizard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "migrate": "node src/migrate.js",
+    "start": "node src/server.js",
+    "worker": "node src/worker.js",
+    "test": "node --test test/*.test.js",
+    "pilot": "node scripts/pilot-report.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "bullmq": "^6.9.0",
+    "cheerio": "^1.2.0",
+    "express": "^5.3.0",
+    "imapflow": "^2.15.1",
+    "ioredis": "^6.2.0",
+    "mailparser": "^3.15.6",
+    "nodemailer": "^10.6.8",
+    "pg": "^8.23.1",
+    "robots-parser": "^3.1.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "description": "Open-source AI marketing agent: reads a business website, finds leads, writes and sends approved emails, handles replies and social comments, and answers visitors with a website chat widget.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmayor723/gemfi-markerting-wizard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/johnmayor723/gemfi-markerting-wizard/issues"
+  },
+  "homepage": "https://github.com/johnmayor723/gemfi-markerting-wizard#readme"
+}

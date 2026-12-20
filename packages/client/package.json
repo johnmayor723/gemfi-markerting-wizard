@@ -1,0 +1,36 @@
+{
+  "name": "@easyhostnet/agent-client",
+  "version": "0.1.0",
+  "description": "Server-side client for the Marketing Agent API.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmayor723/gemfi-markerting-wizard.git",
+    "directory": "packages/client"
+  },
+  "bugs": {
+    "url": "https://github.com/johnmayor723/gemfi-markerting-wizard/issues"
+  },
+  "homepage": "https://github.com/johnmayor723/gemfi-markerting-wizard/tree/main/packages/client#readme"
+}

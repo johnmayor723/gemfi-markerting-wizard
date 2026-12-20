@@ -1,0 +1,52 @@
+# One-machine deployment: API, worker, Postgres and Redis. Put a reverse proxy with HTTPS (Caddy, nginx) in front of the API.
+# Copy .env.example to .env, fill in every value, then:  docker compose up -d --build
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agent
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres -d agent"], interval: 5s, retries: 20 }
+  redis:
+    image: redis:7
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redisdata:/data]
+  migrate:
+    build: .
+    command: ["node", "src/migrate.js"]
+    environment: &env
+      NODE_ENV: production
+      MIGRATE_URL: postgres://postgres:${POSTGRES_PASSWORD}@postgres:5432/agent
+      DATABASE_URL: postgres://agent_app:${APP_DB_PASSWORD:?set APP_DB_PASSWORD}@postgres:5432/agent
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      REDIS_URL: redis://redis:6379
+      ADMIN_KEY: ${ADMIN_KEY:?set ADMIN_KEY}
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY}
+      PUBLIC_URL: ${PUBLIC_URL:?set PUBLIC_URL}
+      SMTP_URL: ${SMTP_URL:-}
+      SPF_INCLUDE: ${SPF_INCLUDE:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      BRAVE_API_KEY: ${BRAVE_API_KEY:-}
+      X_BEARER_TOKEN: ${X_BEARER_TOKEN:-}
+      CRAWL_CONTACT: ${CRAWL_CONTACT:-}
+    depends_on: { postgres: { condition: service_healthy } }
+    restart: "no"
+  api:
+    build: .
+    restart: unless-stopped
+    environment: *env
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on: { migrate: { condition: service_completed_successfully }, redis: { condition: service_started } }
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"], interval: 15s, retries: 5 }
+  worker:
+    build: .
+    restart: unless-stopped
+    command: ["node", "src/worker.js"]
+    # ENABLE_SENDER=1 turns on real sending, social posting and the hourly jobs. Leave it 0 until the pilot starts.
+    environment: { <<: *env, ENABLE_SENDER: "${ENABLE_SENDER:-0}" }
+    depends_on: { migrate: { condition: service_completed_successfully }, redis: { condition: service_started } }
+volumes: { pgdata: {}, redisdata: {} }
